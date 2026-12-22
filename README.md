@@ -1,72 +1,63 @@
 # Grocery Split
 
-**Grocery Split** is a web application designed to simplify the process of splitting grocery bills among friends. The application is hosted at [grocerysplit.edwardjwkim.com](http://grocerysplit.edwardjwkim.com).
+[![CI](https://github.com/kimjiwook0129/grocery-split.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/kimjiwook0129/grocery-split.github.io/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**For now, I recommend using Grocery Split from a computer or tablet browser. If using a mobile device, please use it in horizontal orientation.**
+Splits a grocery bill by how much of each item everyone took.
 
-<img src="public/screenshot.png" alt="Grocery Split screenshot" />
+**[Open Grocery Split →](https://kimjiwook0129.github.io/grocery-split.github.io/)**
 
-### Instructions
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/split-dark.png">
+  <img src="docs/images/split-light.png" alt="A table of four items split between three people, with each person's subtotal, tax and total below">
+</picture>
 
-1. **Enter the number of people and items**: You can add up to 10 people and 100 items for splitting.
+## Why
 
-2. **Input the item details**: For each item on your receipt, enter its name, price, and the portion each person consumed. For example, if you bought 10 bananas for $2.59, and Edward ate 4, David ate 3, and Jiwook ate 3, input the portions as 4, 3, and 3 for Edward, David, and Jiwook respectively.
+Buying in bulk with friends is cheaper, but nobody takes the same amount. If three of us buy a box of 50 apples and take 30, 15 and 5, an even split is unfair. Grocery Split divides every item by the portions each person took.
 
-3. **Adjust for tax or discounts**: After all the item prices and portions are entered, input the total tax amount. If there was a discount, enter it as a negative number or adjust the tax - discount value to match the total amount on your receipt.
+## How to use it
 
-4. **Review totals**: The total amount for each person will be displayed in the "Total" row, indicating how much each individual owes.
+1. **Name the people** sharing the bill, up to 10.
+2. **Enter each item** with its price and the portions each person took, up to 100 items. For 10 bananas shared 4, 3 and 3, enter exactly that. Fractions such as `0.5` work too.
+3. **Enter the tax** from the receipt. For a discount, enter a negative number, or tap **±** on a phone.
+4. **Read the Total row.** That is what each person owes.
 
+**Export CSV** saves the split for a spreadsheet. Entries live only in the open page, so export before closing it.
 
+On a computer, <kbd>Enter</kbd> and the arrow keys move between cells. <kbd>Enter</kbd> on the last item adds another.
 
-### Background
+## How the bill is divided
 
-I always go grocery shopping with my friends because buying in bulk often makes things cheaper. 
+- **Items:** each person pays `price × their portions ÷ all portions`.
+- **Tax and discounts:** shared in proportion to each person's subtotal.
+- **Rounding:** leftover cents go to whoever lost the most to rounding, so the shares always add up to the receipt.
+- **Unclaimed items:** an item without portions is called out below the table instead of quietly going missing.
 
-However, we faced a challenge: not only did we want to split the bill easily by each product, but we also wanted to account for different quantities of products we each take.
+## Development
 
-For example, if my friends Brad, Jack, and I buy a box of 50 apples, and Brad wants 30 apples, I want 5, and Jack wants 15, we need a way to divide and split our grocery bill by both the product and the quantity each person shares.
+Requires Node.js 22.23.4 or later.
 
-**Grocery Split** was created to address this need. It is intuitive to use and specifically designed to facilitate the splitting of bills based on individual product quantities.
+```bash
+npm install
+npm run dev        # http://localhost:5173/grocery-split.github.io/
+npm run format     # format and lint
+npm test           # unit tests
 
-## Available Scripts
+npx playwright install chromium    # once
+npm run build && npm run test:e2e  # browser tests against the production build
+```
 
-In the project directory, you can run:
+| Path | Contents |
+|---|---|
+| `src/lib/` | Bill calculation, money handling, state and CSV export, all without UI code |
+| `src/components/` | `SplitTable` for wide screens, `SplitCards` for phones |
+| `tests/` | Unit tests (Vitest) and browser and accessibility tests (Playwright, axe) |
 
-### `npm start`
+GitHub Actions runs every check on pull requests, and deploys `main` to GitHub Pages once they pass.
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Built with [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vite.dev/) and [Tailwind CSS](https://tailwindcss.com/).
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## License
 
-### `npm test`
-
-Launches the test runner in interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point, you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However, we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+[MIT](LICENSE) © 2024 Edward Jiwook Kim
