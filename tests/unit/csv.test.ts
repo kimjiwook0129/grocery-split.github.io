@@ -3,7 +3,7 @@ import { toCsv } from '@/lib/csv';
 import { calculate, type Split } from '@/lib/split';
 
 const base: Split = {
-  currency: 'CAD',
+  currency: 'USD',
   people: [
     { id: 'a', name: '지욱' },
     { id: 'b', name: '' },
@@ -15,7 +15,7 @@ const lines = (split: Split) => toCsv(split, calculate(split)).split('\r\n');
 
 it('lists items, then totals per person', () => {
   expect(lines(base)).toEqual([
-    'Item,Price (CAD),지욱,Person 2,Price per portion',
+    'Item,Price (USD),지욱,Person 2,Price per portion',
     '"Milk, 2%",6,2,1,2',
     '',
     ',Bill,지욱,Person 2,',

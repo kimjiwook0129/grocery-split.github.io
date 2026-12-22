@@ -12,7 +12,11 @@ const ITEMS = [
 
 const field = (page: Page, name: string) => page.getByRole('textbox', { name, exact: true });
 
+const selectDollars = (page: Page) =>
+  page.getByRole('combobox', { name: 'Currency' }).selectOption('USD');
+
 async function enterBill(page: Page) {
+  await selectDollars(page);
   await page.getByRole('button', { name: /^(Add person|Person)$/ }).click();
   await page.getByRole('button', { name: 'Add item' }).click();
   for (const [idx, name] of PEOPLE.entries())
@@ -59,7 +63,7 @@ test('exports a CSV that opens with names intact', async ({ page }) => {
   expect(download.suggestedFilename()).toMatch(/^grocery-split-\d{4}-\d{2}-\d{2}\.csv$/);
   const csv = await readFile(await download.path(), 'utf8');
   expect(csv.charCodeAt(0)).toBe(0xfeff);
-  expect(csv).toContain('Item,Price (CAD),Edward,David,Jiwook,Price per portion');
+  expect(csv).toContain('Item,Price (USD),Edward,David,Jiwook,Price per portion');
   expect(csv).toContain('Total,41.88,16.32,12.78,12.78,');
 });
 
@@ -74,6 +78,7 @@ test('keeps entries when the layout changes', async ({ page }) => {
 });
 
 test('keeps the caret in place while correcting a number', async ({ page }) => {
+  await selectDollars(page);
   const price = field(page, 'Price of Item 1');
   await price.fill('1250');
   await price.evaluate((el: HTMLInputElement) => el.setSelectionRange(2, 2));
