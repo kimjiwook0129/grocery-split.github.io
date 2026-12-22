@@ -1,13 +1,64 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f6f6f4, #0c0d0f);
+  --surface: light-dark(#ffffff, #151619);
+  --field: light-dark(#f6f6f4, #1e2024);
+  --ink: light-dark(#17181a, #ededee);
+  --ink-soft: light-dark(#5c5f66, #a0a3aa);
+  --line: light-dark(#e7e7e3, #26282c);
+  --line-strong: light-dark(#cfcfca, #3d4046);
+  --accent: light-dark(#00705c, #3ccbaa);
+  --warn: light-dark(#8a5200, #f0b45a);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@theme inline {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .field {
+    @apply h-10 w-full rounded-lg border border-transparent bg-field px-2.5 text-[15px] transition-colors placeholder:text-ink-soft hover:border-line-strong focus:border-accent focus:outline-none;
+  }
+
+  .field-number {
+    @apply text-right tabular-nums;
+  }
+
+  .button {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-sm font-medium whitespace-nowrap transition-colors hover:border-line-strong disabled:opacity-40 disabled:hover:border-line;
+  }
+
+  .icon-button {
+    @apply grid size-9 shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-field hover:text-ink;
+  }
 }
