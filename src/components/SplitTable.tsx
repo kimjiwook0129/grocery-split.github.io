@@ -1,3 +1,4 @@
+import { keepFocus } from '@/lib/keepFocus';
 import { CURRENCIES, formatMinor } from '@/lib/money';
 import { itemName, personName, type Shares } from '@/lib/split';
 import { MAX_ITEMS, MAX_PEOPLE } from '@/lib/state';
@@ -58,7 +59,11 @@ export function SplitTable({ state, bill, dispatch }: SplitViewProps) {
                         type="button"
                         aria-label={`Remove ${personName(state, idx)}`}
                         className="absolute -top-2 -left-1 grid size-5 place-items-center rounded-full border border-line-strong bg-surface text-ink-soft opacity-0 transition-opacity pointer-coarse:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-ink [&_svg]:size-3"
-                        onClick={() => dispatch({ type: 'removePerson', id: person.id })}
+                        data-remove="person"
+                        onClick={(event) => {
+                          keepFocus(event.currentTarget);
+                          dispatch({ type: 'removePerson', id: person.id });
+                        }}
                       >
                         <CloseIcon />
                       </button>
@@ -76,6 +81,7 @@ export function SplitTable({ state, bill, dispatch }: SplitViewProps) {
                 <button
                   type="button"
                   className="button"
+                  data-add="person"
                   disabled={people.length >= MAX_PEOPLE}
                   onClick={() => dispatch({ type: 'addPerson' })}
                 >
@@ -151,7 +157,11 @@ export function SplitTable({ state, bill, dispatch }: SplitViewProps) {
                         type="button"
                         aria-label={`Remove ${itemName(state, idx)}`}
                         className="icon-button ml-auto"
-                        onClick={() => dispatch({ type: 'removeItem', id: item.id })}
+                        data-remove="item"
+                        onClick={(event) => {
+                          keepFocus(event.currentTarget);
+                          dispatch({ type: 'removeItem', id: item.id });
+                        }}
                       >
                         <CloseIcon />
                       </button>
@@ -165,6 +175,7 @@ export function SplitTable({ state, bill, dispatch }: SplitViewProps) {
                 <button
                   type="button"
                   className="button"
+                  data-add="item"
                   disabled={items.length >= MAX_ITEMS}
                   onClick={() => addItemAndFocus()}
                 >

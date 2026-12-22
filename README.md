@@ -32,7 +32,7 @@ On a computer, <kbd>Enter</kbd> and the arrow keys move between cells. <kbd>Ente
 - **Items:** each person pays `price × their portions ÷ all portions`.
 - **Tax and discounts:** shared in proportion to each person's subtotal.
 - **Rounding:** leftover cents go to whoever lost the most to rounding, so the shares always add up to the receipt.
-- **Unclaimed items:** an item without portions is called out below the table instead of quietly going missing.
+- **Unclaimed amounts:** an item without portions is called out below the table instead of quietly going missing. So is tax while the items add up to zero.
 
 ## Development
 

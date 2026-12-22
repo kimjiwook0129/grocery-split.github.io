@@ -49,8 +49,10 @@ export function useCellNavigation(itemCount: number, addItem: () => void) {
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const input = event.target as HTMLInputElement;
     const step = STEPS[event.key];
+    if (!step || !input.dataset.cell) return;
     // While composing Korean and similar scripts, Enter and arrows belong to the input method.
-    if (!step || !input.dataset.cell || event.nativeEvent.isComposing) return;
+    // Safari ends the composition before this event and marks it only with key code 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
     if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
 
     const [row, col] = input.dataset.cell.split(',').map(Number);

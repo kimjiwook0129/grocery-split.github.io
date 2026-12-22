@@ -36,3 +36,10 @@ it('quotes special characters and defuses formulas', () => {
   const items = [{ ...base.items[0], name: '=SUM("A1")' }];
   expect(lines({ ...base, items })[1]).toMatch(/^"'=SUM\(""A1""\)",/);
 });
+
+it('rounds prices the way the totals do', () => {
+  const items = [{ ...base.items[0], name: 'Milk', price: '12.50' }];
+  const rows = lines({ ...base, items, currency: 'KRW', tax: '' });
+  expect(rows[1]).toBe('Milk,13,2,1,4');
+  expect(rows).toContain('Total,13,9,4,');
+});

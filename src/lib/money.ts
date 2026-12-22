@@ -37,3 +37,16 @@ export function cleanNumber(
   if (decimals === 0 || fraction.length === 0) return sign + whole;
   return `${sign}${whole}.${fraction.join('').slice(0, decimals)}`;
 }
+
+/** Where the caret belongs once `text` has been cleaned: behind the same digits as before. */
+export function cleanCaret(text: string, caret: number, cleaned: string): number {
+  const before = text.slice(0, caret);
+  const digits = before.replace(/\D/g, '').length;
+  let position = 0;
+  for (let seen = 0; seen < digits && position < cleaned.length; position++) {
+    if (cleaned[position] >= '0') seen++;
+  }
+  // Also stay behind a sign or decimal point that follows the last digit.
+  if (/[-.,]\D*$/.test(before) && /[-.]/.test(cleaned[position] ?? '')) position++;
+  return position;
+}

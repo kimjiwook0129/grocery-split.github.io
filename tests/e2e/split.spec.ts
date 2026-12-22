@@ -73,6 +73,26 @@ test('keeps entries when the layout changes', async ({ page }) => {
   }
 });
 
+test('keeps the caret in place while correcting a number', async ({ page }) => {
+  const price = field(page, 'Price of Item 1');
+  await price.fill('1250');
+  await price.evaluate((el: HTMLInputElement) => el.setSelectionRange(2, 2));
+  await page.keyboard.type('x.');
+  await expect(price).toHaveValue('12.50');
+  await page.keyboard.type('9');
+  await expect(price).toHaveValue('12.95');
+});
+
+test('keeps keyboard focus after removing a person or item', async ({ page }) => {
+  const remove = (name: string) => page.getByRole('button', { name: `Remove ${name}` });
+  await remove('Item 3').press('Enter');
+  await expect(remove('Item 2')).toBeFocused();
+  await remove('Item 1').press('Enter');
+  await expect(page.getByRole('button', { name: 'Add item' })).toBeFocused();
+  await remove('Person 1').press('Enter');
+  await expect(page.getByRole('button', { name: /^(Add person|Person)$/ })).toBeFocused();
+});
+
 test('never scrolls the page sideways, even with ten people', async ({ page }) => {
   const addPerson = page.getByRole('button', { name: /^(Add person|Person)$/ });
   for (let count = 2; count < 10; count++) await addPerson.click();

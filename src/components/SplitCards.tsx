@@ -1,3 +1,4 @@
+import { keepFocus } from '@/lib/keepFocus';
 import { CURRENCIES, formatMinor } from '@/lib/money';
 import { itemName, personName } from '@/lib/split';
 import { MAX_ITEMS, MAX_PEOPLE } from '@/lib/state';
@@ -38,7 +39,11 @@ export function SplitCards({ state, bill, dispatch }: SplitViewProps) {
                   type="button"
                   aria-label={`Remove ${personName(state, idx)}`}
                   className="icon-button"
-                  onClick={() => dispatch({ type: 'removePerson', id: person.id })}
+                  data-remove="person"
+                  onClick={(event) => {
+                    keepFocus(event.currentTarget);
+                    dispatch({ type: 'removePerson', id: person.id });
+                  }}
                 >
                   <CloseIcon />
                 </button>
@@ -49,6 +54,7 @@ export function SplitCards({ state, bill, dispatch }: SplitViewProps) {
         <button
           type="button"
           className="button mt-2 w-full"
+          data-add="person"
           disabled={people.length >= MAX_PEOPLE}
           onClick={() => dispatch({ type: 'addPerson' })}
         >
@@ -99,7 +105,11 @@ export function SplitCards({ state, bill, dispatch }: SplitViewProps) {
                       type="button"
                       aria-label={`Remove ${itemName(state, idx)}`}
                       className="icon-button"
-                      onClick={() => dispatch({ type: 'removeItem', id: item.id })}
+                      data-remove="item"
+                      onClick={(event) => {
+                        keepFocus(event.currentTarget);
+                        dispatch({ type: 'removeItem', id: item.id });
+                      }}
                     >
                       <CloseIcon />
                     </button>
@@ -147,6 +157,7 @@ export function SplitCards({ state, bill, dispatch }: SplitViewProps) {
         <button
           type="button"
           className="button mt-2 w-full"
+          data-add="item"
           disabled={items.length >= MAX_ITEMS}
           onClick={() => dispatch({ type: 'addItem' })}
         >

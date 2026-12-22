@@ -15,7 +15,15 @@ export function App() {
   const View = isWide ? SplitTable : SplitCards;
 
   const { unassigned, unassignedItems } = bill;
-  const unassignedNames = unassignedItems.map((item) => itemName(state, state.items.indexOf(item)));
+  const amount = (minor: number) => formatMinor(minor, state.currency);
+  let notice = '';
+  if (unassignedItems.length > 0) {
+    const names = unassignedItems.map((item) => itemName(state, state.items.indexOf(item)));
+    notice = `${amount(unassigned.total)} is not split yet. Enter portions for ${new Intl.ListFormat('en').format(names)}.`;
+  } else if (unassigned.tax !== 0) {
+    const kind = unassigned.tax < 0 ? 'discount' : 'tax';
+    notice = `The ${amount(Math.abs(unassigned.tax))} ${kind} is not split yet, because the items add up to ${amount(0)}.`;
+  }
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -31,8 +39,7 @@ export function App() {
         </p>
         <View state={state} bill={bill} dispatch={dispatch} />
         <p role="status" className="mt-3 min-h-5 text-sm text-warn">
-          {unassignedItems.length > 0 &&
-            `${formatMinor(unassigned.total, state.currency)} is not split yet. Enter portions for ${new Intl.ListFormat('en').format(unassignedNames)}.`}
+          {notice}
         </p>
       </main>
       <footer className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-8 text-xs text-ink-soft">

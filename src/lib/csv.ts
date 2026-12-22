@@ -1,4 +1,4 @@
-import { CURRENCIES, toNumber } from './money';
+import { CURRENCIES, toMinor, toNumber } from './money';
 import { type Bill, itemName, personName, type Shares, type Split } from './split';
 
 function cell(value: string | number): string {
@@ -31,7 +31,7 @@ export function toCsv(split: Split, bill: Bill): string {
       const each = bill.perPortion[item.id];
       return [
         itemName(split, idx),
-        toNumber(item.price),
+        amount(toMinor(item.price, split.currency)),
         ...split.people.map(({ id }) => toNumber(item.portions[id] ?? '')),
         each === null ? '' : amount(each),
       ];

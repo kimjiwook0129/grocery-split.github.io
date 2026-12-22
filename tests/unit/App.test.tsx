@@ -89,6 +89,9 @@ describe('keyboard', () => {
     name.focus();
     fireEvent.keyDown(name, { key: 'Enter', isComposing: true });
     expect(name).toHaveFocus();
+    // Safari reports the same key press this way.
+    fireEvent.keyDown(name, { key: 'Enter', keyCode: 229 });
+    expect(name).toHaveFocus();
   });
 });
 
@@ -100,6 +103,29 @@ it('shows won without decimals', async () => {
   expect(field('Price of Item 1')).toHaveValue('12900');
   const totals = screen.getByRole('row', { name: /^Total/ });
   expect(within(totals).getByText('₩12,900')).toBeInTheDocument();
+});
+
+it('keeps cents when the currency is switched and back', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const currency = screen.getByRole('combobox', { name: 'Currency' });
+  await user.type(field('Price of Item 1'), '12.50');
+  await user.selectOptions(currency, 'KRW');
+  await user.selectOptions(currency, 'CAD');
+  expect(field('Price of Item 1')).toHaveValue('12.50');
+});
+
+it('says so when tax has no subtotal to follow', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.type(field('Price of Item 1'), '10');
+  await user.type(field('Person 1: portions of Item 1'), '1');
+  await user.type(field('Price of Item 2'), '-10');
+  await user.type(field('Person 1: portions of Item 2'), '1');
+  await user.type(field('Tax, or a negative discount'), '5');
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'The $5.00 tax is not split yet, because the items add up to $0.00.',
+  );
 });
 
 it('flips tax into a discount on phones, whose keypads have no minus key', async () => {

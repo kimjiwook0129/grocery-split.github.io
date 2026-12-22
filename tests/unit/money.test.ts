@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanNumber, formatMinor, toMinor, toNumber } from '@/lib/money';
+import { cleanCaret, cleanNumber, formatMinor, toMinor, toNumber } from '@/lib/money';
 
 describe('cleanNumber', () => {
   it.each([
@@ -28,6 +28,30 @@ describe('cleanNumber', () => {
     expect(cleanNumber('12,900', { decimals: 0 })).toBe('12900');
     expect(cleanNumber('12,9', { decimals: 0 })).toBe('129');
     expect(cleanNumber('12.99', { decimals: 0 })).toBe('12');
+  });
+});
+
+describe('cleanCaret', () => {
+  /** Text is written with | as the caret. */
+  const clean = (text: string) => {
+    const raw = text.replace('|', '');
+    const cleaned = cleanNumber(raw, { decimals: 2, negative: true });
+    const caret = cleanCaret(raw, text.indexOf('|'), cleaned);
+    return `${cleaned.slice(0, caret)}|${cleaned.slice(caret)}`;
+  };
+
+  it.each([
+    ['12x|50', '12|50'],
+    ['1.|2.5', '1.|25'],
+    ['1,|299', '1|299'],
+    ['1,|5', '1.|5'],
+    ['12.9|34', '12.9|3'],
+    ['-|-5', '-|5'],
+    ['-x|5', '-|5'],
+    ['x|-5', '|5'],
+    ['$1,299.00|', '1299.00|'],
+  ])('%s → %s', (text, expected) => {
+    expect(clean(text)).toBe(expected);
   });
 });
 
