@@ -61,21 +61,21 @@ describe('toNumber and toMinor', () => {
   });
 
   it('converts to exact minor units', () => {
-    expect(toMinor('1.15', 'CAD')).toBe(115);
-    expect(toMinor('-4.35', 'CAD')).toBe(-435);
+    expect(toMinor('1.15', 'USD')).toBe(115);
+    expect(toMinor('-4.35', 'USD')).toBe(-435);
     expect(toMinor('12900', 'KRW')).toBe(12_900);
-    expect(Object.is(toMinor('-0', 'CAD'), 0)).toBe(true);
+    expect(Object.is(toMinor('-0', 'USD'), 0)).toBe(true);
   });
 });
 
 describe('formatMinor', () => {
   it('writes amounts in the currency’s own precision', () => {
-    expect(formatMinor(123_456, 'CAD')).toBe('$1,234.56');
+    expect(formatMinor(123_456, 'USD')).toBe('$1,234.56');
     expect(formatMinor(-50, 'USD')).toBe('-$0.50');
     expect(formatMinor(12_900, 'KRW')).toBe('₩12,900');
   });
 
   it('does not put a minus sign on an amount that rounds to zero', () => {
-    expect(formatMinor(-0.3, 'CAD')).toBe('$0.00');
+    expect(formatMinor(-0.3, 'USD')).toBe('$0.00');
   });
 });

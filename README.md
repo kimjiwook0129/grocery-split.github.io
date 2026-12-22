@@ -23,6 +23,8 @@ Buying in bulk with friends is cheaper, but nobody takes the same amount. If thr
 3. **Enter the tax** from the receipt. For a discount, enter a negative number, or tap **±** on a phone.
 4. **Read the Total row.** That is what each person owes.
 
+Amounts are in Korean won. Switch to US dollars at the top of the page.
+
 **Export CSV** saves the split for a spreadsheet. Entries live only in the open page, so export before closing it.
 
 On a computer, <kbd>Enter</kbd> and the arrow keys move between cells. <kbd>Enter</kbd> on the last item adds another.
@@ -31,7 +33,7 @@ On a computer, <kbd>Enter</kbd> and the arrow keys move between cells. <kbd>Ente
 
 - **Items:** each person pays `price × their portions ÷ all portions`.
 - **Tax and discounts:** shared in proportion to each person's subtotal.
-- **Rounding:** leftover cents go to whoever lost the most to rounding, so the shares always add up to the receipt.
+- **Rounding:** leftover won or cents go to whoever lost the most to rounding, so the shares always add up to the receipt.
 - **Unclaimed amounts:** an item without portions is called out below the table instead of quietly going missing. So is tax while the items add up to zero.
 
 ## Development

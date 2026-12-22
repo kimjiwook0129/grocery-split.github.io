@@ -1,7 +1,6 @@
 export const CURRENCIES = {
-  CAD: { symbol: '$', decimals: 2 },
-  USD: { symbol: '$', decimals: 2 },
   KRW: { symbol: '₩', decimals: 0 },
+  USD: { symbol: '$', decimals: 2 },
 } as const;
 
 export type Currency = keyof typeof CURRENCIES;

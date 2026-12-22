@@ -5,7 +5,7 @@ import { allocate, calculate, type Split } from '@/lib/split';
 function split(
   rows: [string, string, ...string[]][],
   tax = '',
-  currency: Split['currency'] = 'CAD',
+  currency: Split['currency'] = 'USD',
 ) {
   const people = rows[0].slice(2).map((_, idx) => ({ id: `p${idx}`, name: '' }));
   const items = rows.map(([name, price, ...portions], idx) => ({

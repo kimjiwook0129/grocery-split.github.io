@@ -24,7 +24,7 @@ const newPerson = (id: number): Person => ({ id: `p${id}`, name: '' });
 const newItem = (id: number): Item => ({ id: `i${id}`, name: '', price: '', portions: {} });
 
 export const initialState: State = {
-  currency: 'CAD',
+  currency: 'KRW',
   people: [newPerson(1), newPerson(2)],
   items: [newItem(3), newItem(4), newItem(5)],
   tax: '',

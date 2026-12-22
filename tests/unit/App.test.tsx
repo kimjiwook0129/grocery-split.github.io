@@ -5,6 +5,7 @@ import { App } from '@/App';
 import { setWide } from './setup';
 
 const field = (name: string) => screen.getByRole('textbox', { name });
+const currency = () => screen.getByRole('combobox', { name: 'Currency' });
 
 describe.each([
   ['table', true],
@@ -14,6 +15,7 @@ describe.each([
     setWide(wide);
     const user = userEvent.setup();
     render(<App />);
+    await user.selectOptions(currency(), 'USD');
 
     await user.type(field('Name of person 1'), 'Edward');
     await user.type(field('Name of item 1'), 'Banana');
@@ -95,10 +97,11 @@ describe('keyboard', () => {
   });
 });
 
-it('shows won without decimals', async () => {
+it('starts in won, without decimals, and also offers US dollars', async () => {
   const user = userEvent.setup();
   render(<App />);
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Currency' }), 'KRW');
+  expect(currency()).toHaveValue('KRW');
+  expect(within(currency()).getAllByRole('option')).toHaveLength(2);
   await user.type(field('Price of Item 1'), '12,900');
   expect(field('Price of Item 1')).toHaveValue('12900');
   const totals = screen.getByRole('row', { name: /^Total/ });
@@ -108,10 +111,10 @@ it('shows won without decimals', async () => {
 it('keeps cents when the currency is switched and back', async () => {
   const user = userEvent.setup();
   render(<App />);
-  const currency = screen.getByRole('combobox', { name: 'Currency' });
+  await user.selectOptions(currency(), 'USD');
   await user.type(field('Price of Item 1'), '12.50');
-  await user.selectOptions(currency, 'KRW');
-  await user.selectOptions(currency, 'CAD');
+  await user.selectOptions(currency(), 'KRW');
+  await user.selectOptions(currency(), 'USD');
   expect(field('Price of Item 1')).toHaveValue('12.50');
 });
 
@@ -124,7 +127,7 @@ it('says so when tax has no subtotal to follow', async () => {
   await user.type(field('Person 1: portions of Item 2'), '1');
   await user.type(field('Tax, or a negative discount'), '5');
   expect(screen.getByRole('status')).toHaveTextContent(
-    'The $5.00 tax is not split yet, because the items add up to $0.00.',
+    'The ₩5 tax is not split yet, because the items add up to ₩0.',
   );
 });
 
